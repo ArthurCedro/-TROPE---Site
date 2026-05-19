@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Obrigado! — Matemática com Trope</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@400;500;600;700;800&amp;family=Barlow+Condensed:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --laranja: #FF6B00;
+    --preto: #0A0A0A;
+    --cinza-escuro: #1A1A1A;
+    --branco: #FFFFFF;
+    --texto-suave: #AAAAAA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Barlow', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Grade de fundo */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* Brilho radial */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255,107,0,0.09) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card {
+    background: var(--cinza-escuro);
+    border: 1px solid rgba(255,107,0,0.2);
+    max-width: 560px;
+    width: 100%;
+    padding: 56px 48px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  /* Linha laranja no topo */
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--laranja);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .check-circle {
+    width: 80px; height: 80px;
+    background: rgba(255,107,0,0.1);
+    border: 2px solid var(--laranja);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 28px;
+    animation: popIn 0.5s 0.3s ease both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 60px);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  h1 span { color: var(--laranja); }
+
+  .subtitulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--texto-suave);
+    margin-bottom: 32px;
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(255,107,0,0.2);
+    margin: 28px 0;
+  }
+
+  .mensagem {
+    font-size: 16px;
+    color: var(--texto-suave);
+    line-height: 1.75;
+  }
+
+  .mensagem strong { color: var(--branco); }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+    background: #25D366;
+    color: #000;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 14px 28px;
+    transition: transform 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .whatsapp-btn:hover { transform: scale(1.04); }
+  .whatsapp-btn:active { transform: scale(0.97); }
+
+  .whatsapp-icon { font-size: 20px; }
+
+  .rodape {
+    margin-top: 36px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--laranja);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+<div class="check-circle">✓</div>
+<p class="label">Pagamento confirmado</p>
+<h1>MUITO<br/><span>OBRIGADO!</span></h1>
+<p class="subtitulo">Bem-vindo à Turma ENEM 2026</p>
+<div class="divider"></div>
+<p class="mensagem">
+    Seu pagamento foi processado com <strong>sucesso</strong>. 🎉<br/><br/>
+    Em breve nossa equipe de suporte entrará em contato com você para informar os <strong>próximos passos</strong> e garantir que você tenha acesso a tudo que precisa antes do início das aulas.
+  </p>
+<a class="whatsapp-btn" href="https://wa.me/5522992410808?text=Ol%C3%A1!%20Quero%20me%20matricular%20na%20Turma%20Online%20que%20inicia%20dia%2021%2F05" target="_blank">
+<span class="whatsapp-icon">💬</span>
+    Falar com o suporte
+  </a>
+<p class="rodape">
+<span class="logo">MATEMÁTICA COM TROPE</span>
+    © 2026 — Todos os direitos reservados
+  </p>
+</div>
+</body>
+</html>
